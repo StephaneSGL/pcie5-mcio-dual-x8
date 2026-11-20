@@ -1,65 +1,65 @@
-# Deux GPU sur un slot PCIe x16
+# Two GPUs on one PCIe x16 slot
 
-L’idée est de placer deux **RTX PRO 2000 Blackwell** dans le boîtier en utilisant un seul slot de l’ASUS TUF GAMING B850-E WIFI. Sur cette carte mère, le premier slot PCIe 5.0 peut partager les seize voies du Ryzen 9 9900X en **x8/x8**. Chaque GPU rejoint alors la carte hôte par son propre câble MCIO.
+This adapter is designed to connect two **NVIDIA RTX PRO 2000 Blackwell** cards to the top PCIe 5.0 slot on an ASUS TUF GAMING B850-E WIFI. With the Ryzen 9 9900X and the slot set to **x8/x8 bifurcation**, each GPU gets eight lanes over its own MCIO cable.
 
-[![Carte hôte PCIe x16 et carte réceptrice GPU x8, avec les pistes d’émission et de réception superposées](docs/images/routage-reva.png)](plans/README.md)
+[![PCIe x16 host board and x8 GPU riser with transmit and receive traces overlaid](docs/images/routage-reva.png)](plans/README.md)
 
-*Les deux cartes à la même échelle. Les pistes d’émission et de réception sont superposées à partir des Gerber de la révision A.*
+*Both boards are shown at the same scale. The transmit and receive traces are overlaid from the Revision A Gerber files.*
 
-[Plans des 8 couches](plans/README.md) · [Rapport de routage (PDF)](docs/Rapport_technique_routage_PCIe_2x8_RevA.pdf) · [Dossier de fabrication](fabrication)
+[All eight copper layers](plans/README.md) · [Routing report (PDF, French)](docs/Rapport_technique_routage_PCIe_2x8_RevA.pdf) · [Fabrication files](fabrication)
 
-## Les deux cartes
+## The boards
 
-| | Carte hôte | Carte réceptrice |
+| | Host board | GPU riser |
 |:---|:---|:---|
-| Quantité pour deux GPU | 1 | 2 identiques |
-| Connexions | Un peigne PCIe x16, deux sorties MCIO 8i | Un slot au format x16, utilisé en x8 |
-| Sources KiCad 9 | [Projet](kicad/hote/Hote.kicad_pro) · [PCB](kicad/hote/Hote.kicad_pcb) · [Schéma](kicad/hote/Hote.kicad_sch) | [Projet](kicad/recepteur/Recepteur.kicad_pro) · [PCB](kicad/recepteur/Recepteur.kicad_pcb) · [Schéma](kicad/recepteur/Recepteur.kicad_sch) |
-| Plans à consulter | [Cuivre](plans/hote.svg) · [Schéma PDF](docs/schemas/Hote.pdf) | [Cuivre](plans/recepteur.svg) · [Schéma PDF](docs/schemas/Recepteur.pdf) |
+| Quantity for two GPUs | 1 | 2 identical risers |
+| Connections | PCIe x16 edge connector and two MCIO 8i ports | Full-length x16 slot operating at x8 in this setup |
+| KiCad 9 sources | [Project](kicad/hote/Hote.kicad_pro) · [PCB layout](kicad/hote/Hote.kicad_pcb) · [Schematic](kicad/hote/Hote.kicad_sch) | [Project](kicad/recepteur/Recepteur.kicad_pro) · [PCB layout](kicad/recepteur/Recepteur.kicad_pcb) · [Schematic](kicad/recepteur/Recepteur.kicad_sch) |
+| Drawings | [Copper layers](plans/hote.svg) · [Schematic PDF](docs/schemas/Hote.pdf) | [Copper layers](plans/recepteur.svg) · [Schematic PDF](docs/schemas/Recepteur.pdf) |
 
-Un câble de 100 mm part de chaque sortie de l’hôte. Brancher chacun sur **P1 de son récepteur** et laisser les deux entrées P2 libres. Chaque récepteur reçoit le 12 V par sa prise PCIe à 6 broches et alimente son GPU par le slot. [Brochage des câbles](kicad/interface/INTERFACE.md) · [Alimentation du récepteur](kicad/recepteur/Etat_recepteur.txt)
+Run one 100 mm cable from each host port to **P1 on its own riser**. Leave P2 open on both risers. Each riser takes 12 V through a 6-pin PCIe power connector and supplies its GPU through the slot. [Cable pinout](kicad/interface/INTERFACE.md) · [Riser power supply](kicad/recepteur/Etat_recepteur.txt)
 
-## Où en est la révision A ?
+## Revision A status
 
-Les deux cartes sont routées. Sous KiCad 9.0.7, les contrôles électriques, les règles de routage et la concordance schéma–PCB passent sur les deux projets. Les netlists concordent avec la matrice de câblage. Les 15 Gerber et les deux fichiers de perçage de chaque carte ont été régénérés et comparés aux exports du dépôt. [Rapports de contrôle](kicad/verification)
+Both layouts are routed. Both projects passed KiCad 9.0.7 electrical and design rule checks, including schematic-to-PCB parity. The netlists match the cable pinout. Regenerating the 15 Gerber files and two drill files for each board reproduced the published files apart from their timestamps. [Verification reports](kicad/verification)
 
-Le firmware ASUS 1804 publié propose le mode `PCIE X8X8 Mode` pour le 9900X. **L’essai des deux GPU ensemble en PCIe 5.0 x8 reste à faire.** Avant de lancer la fabrication, il faut fixer l’empilage avec l’usine pour viser 85 Ω différentiels, puis vérifier les pertes et les retours de courant aux connecteurs et aux vias. Sur prototype, les premiers essais portent sur les alimentations sous charge, avant de tester les deux liens à 32 GT/s par voie. [Vérification du BIOS](kicad/lecture/Verification_B850E_9900X.txt) · [Revue avant fabrication](fabrication/Revision_A.txt)
+The published ASUS 1804 firmware offers `PCIE X8X8 Mode` for the 9900X. **Running both GPUs simultaneously at PCIe 5.0 x8 still needs a hardware test.** Before fabrication, the board manufacturer needs to confirm the layer stackup for the 85 Ω differential impedance target. Signal loss and return paths also need review at the vias and connectors. On the prototype, the first step is to test the power rails under load, then test both links at 32 GT/s per lane. [BIOS findings](kicad/lecture/Verification_B850E_9900X.txt) · [Pre-fabrication review](fabrication/Revision_A.txt)
 
 <details>
-<summary><strong>Examiner les pistes et les vias dans KiCad</strong></summary>
+<summary><strong>Inspect the traces and vias in KiCad</strong></summary>
 
-Ouvrir le PCB dans l’éditeur de circuits imprimés, puis sélectionner un réseau dans l’inspecteur pour suivre sa piste d’une pastille à l’autre.
+Open a board in the PCB Editor and select a net in the Net Inspector to follow its route from pad to pad.
 
-| Mesure sur le PCB | Hôte | Un récepteur |
+| Layout measurement | Host board | One GPU riser |
 |:---|---:|---:|
-| Segments de piste, tous réseaux | 1 204 | 1 772 |
-| Vias, tous réseaux | 275 | 350 |
-| Largeur des pistes de données | 0,140 mm | 0,150 mm |
-| Vias de données sur la carte | 96 | 128 |
-| Perçage / pastille des vias de données | 0,25 / 0,50 mm | 0,30 / 0,55 mm |
-| Longueur d’un conducteur de données, en plan | 22,18 à 34,42 mm | 29,71 à 82,18 mm sur P1 |
-| Écart de longueur maximal dans une paire, en plan | 0,0149 mm | < 0,001 mm sur P1 |
+| Track segments, all nets | 1,204 | 1,772 |
+| Vias, all nets | 275 | 350 |
+| Data trace width | 0.140 mm | 0.150 mm |
+| Data vias on the whole board | 96 | 128 |
+| Data via drill / pad diameter | 0.25 / 0.50 mm | 0.30 / 0.55 mm |
+| Planar length of one data trace | 22.18–34.42 mm | 29.71–82.18 mm on P1 |
+| Maximum planar length mismatch within a pair | 0.0149 mm | < 0.001 mm on P1 |
 
-L’hôte porte 32 paires de données. Sur chaque récepteur, P1 utilise huit paires en émission et huit en réception. Les longueurs du tableau suivent les pistes dans le plan des couches. Pour en déduire un délai de propagation, il faut aussi connaître l’empilage et intégrer les vias, les connecteurs et le câble. [Mesures par paire](validation/mesures/paires.csv) · [Inventaire par couche](validation/mesures/couches.csv) · [Synthèse des mesures](validation/mesures/synthese.json)
+The host board carries 32 data pairs. Each riser uses eight transmit pairs and eight receive pairs on P1. The lengths above follow the traces in the plane of each copper layer. Calculating propagation delay also requires the stackup and the delays through the vias, connectors, and cable. [Per-pair measurements](validation/mesures/paires.csv) · [Layer inventory](validation/mesures/couches.csv) · [Measurement summary](validation/mesures/synthese.json)
 
-Sur l’hôte, on peut par exemple suivre `/HOST_TX1_P` depuis le contact B19 sur la face supérieure (`F.Cu`). Sur 8,70 mm de piste, la distance d’axe à axe au conducteur N le plus proche sur cette couche dépasse 0,70 mm et atteint 1,00 mm. Le seuil sert à repérer la portion à examiner avec le connecteur accouplé. [Tronçons repérés](validation/mesures/troncons_axes_sup_070mm.csv) · [Méthode et coordonnées](validation/Methode.md)
-
-</details>
-
-<details>
-<summary><strong>Fichiers d’assemblage, câbles et mécanique</strong></summary>
-
-- **Assemblage** · [Archive Gerber, perçages et assemblage (ZIP)](fabrication/PCB_PCIe_2x8_RevA_CAM_assemblage.zip) · [Nomenclatures et positions des composants](kicad/assemblage)
-- **Câbles** · [Spécification des cordons MCIO de 100 mm](kicad/lecture/Cable_100_mm_consultation.txt) · [Matrice de câblage x8/x8](kicad/interface/liaisons_x8x8.csv)
-- **Fixation** · [Platine STEP](mecanique/Platine_recepteur_alu_2mm.step) · [Découpe DXF](mecanique/Platine_recepteur_decoupe_mm.dxf) · [Gabarit PDF à l’échelle](mecanique/Gabarit_recepteur_MCIO_A4.pdf)
-- **Horloge et reset** · [Distribution côté hôte](kicad/hote/HOTE.md) · [Séquence et points de mesure côté récepteur](kicad/recepteur/Etat_recepteur.txt)
+On the host board, follow `/HOST_TX1_P` from edge contact B19 on the top layer (`F.Cu`). Over an 8.70 mm stretch, the centerline spacing to its partner trace on that layer exceeds 0.70 mm and reaches 1.00 mm. The threshold flags this part of the route for review with the connector mated. [Flagged sections](validation/mesures/troncons_axes_sup_070mm.csv) · [Method and coordinates](validation/Methode.md)
 
 </details>
 
 <details>
-<summary><strong>Reproduire les contrôles depuis les sources</strong></summary>
+<summary><strong>Assembly files, cables, and mounting</strong></summary>
 
-Installer KiCad 9 et ses bibliothèques standard. Conserver les dossiers `hote`, `recepteur` et `bibliotheques` côte à côte dans `kicad/`. Depuis la racine du dépôt, ces commandes recalculent les mesures, comparent les exports CAM et vérifient les deux netlists.
+- **Assembly** · [Gerber, drill, and assembly files (ZIP)](fabrication/PCB_PCIe_2x8_RevA_CAM_assemblage.zip) · [Bills of materials and component placement files](kicad/assemblage)
+- **Cables** · [100 mm MCIO cable specification](kicad/lecture/Cable_100_mm_consultation.txt) · [x8/x8 wiring matrix](kicad/interface/liaisons_x8x8.csv)
+- **Mounting** · [Mounting plate (STEP)](mecanique/Platine_recepteur_alu_2mm.step) · [Cutting drawing (DXF)](mecanique/Platine_recepteur_decoupe_mm.dxf) · [Full-scale template (PDF)](mecanique/Gabarit_recepteur_MCIO_A4.pdf)
+- **Clock and reset** · [Host-side distribution](kicad/hote/HOTE.md) · [Riser sequencing and test points](kicad/recepteur/Etat_recepteur.txt)
+
+</details>
+
+<details>
+<summary><strong>Reproduce the checks from source</strong></summary>
+
+Install KiCad 9 and its standard libraries. Keep the `hote`, `recepteur`, and `bibliotheques` directories together under `kicad/`. From the repository root, run these commands to recalculate the routing measurements, compare the CAM exports, and check both netlists.
 
 ```sh
 mkdir -p build
@@ -72,8 +72,8 @@ kicad-cli sch export netlist --format kicadxml -o build/recepteur.xml kicad/rece
 python3 kicad/interface/verifier_netlist.py recepteur build/recepteur.xml J3 J1 J2
 ```
 
-Les [plans de cuivre](plans/README.md) se régénèrent avec Gerbonara 1.5.0. Le [rapport PDF](outils/generer_rapport.py) utilise ReportLab et les polices Noto Sans et Liberation Serif.
+The [copper layer drawings](plans/README.md) can be regenerated with Gerbonara 1.5.0. The [PDF report generator](outils/generer_rapport.py) uses ReportLab and the Noto Sans and Liberation Serif fonts.
 
 </details>
 
-[Attribution des empreintes et symboles](kicad/licences/Attribution.txt) · [Licence des bibliothèques KiCad](kicad/licences/CC-BY-SA-4.0.txt)
+[Footprint and symbol credits](kicad/licences/Attribution.txt) · [KiCad library license](kicad/licences/CC-BY-SA-4.0.txt)
