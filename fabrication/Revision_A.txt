@@ -1,0 +1,10 @@
+RÉVISION A • DOSSIER TECHNIQUE DU CIRCUIT IMPRIMÉ
+Un système se compose d’une carte hôte, de deux cartes réceptrices identiques et de deux cordons MCIO 8i de 100 mm. Les deux modèles sont des PCB à huit couches. Le câblage nominal des ports est décrit dans la matrice liaisons_x8x8.csv. Les deux connecteurs MCIO de chaque récepteur sont montés. Pour le montage à deux GPU, chaque récepteur utilise P1.
+
+L’archive contient, pour chaque modèle, 15 fichiers Gerber X2 (huit cuivres, masques, pâtes, sérigraphies et contour), le fichier de travail Gerber, les deux fichiers de perçage Excellon séparés (métallisés et non métallisés), la netlist de test IPC-D-356, la nomenclature, le placement et les dessins d’assemblage. Les deux pads R5 et R6 de l’hôte correspondent à des résistances optionnelles DNP. La nomenclature de montage compte 40 pièces sur l’hôte et 23 sur chaque récepteur.
+
+Points à résoudre avant un lancement de fabrication
+• Confirmer un empilage réel par modèle, les matériaux, l’épaisseur finie et les tolérances. Le peigne hôte et le récepteur ont des contraintes mécaniques distinctes.
+• Pour les données à 32 GT/s, établir la géométrie par couche pour la cible de 85 Ω différentiels. Vérifier la référence de retour, les discontinuités, les pertes, le couplage, les transitions de vias et les sorties des connecteurs. Caractériser les coupons PCB et le câble, y compris l’horloge et le reset.
+• Confirmer le placage sélectif en or dur et le chanfrein du peigne sur le dessin mécanique définitif. Confirmer les ancrages, la sortie des câbles et la tenue à l’effort. L’archive donne la géométrie de consultation.
+• Sur le prototype, contrôler les rails et le séquencement du reset, puis tester le courant et la température sous charge avant l’insertion des cartes graphiques. Confirmer le fonctionnement simultané des deux branches en PCIe Gen5 x8 sous trafic.

@@ -1,0 +1,42 @@
+PLATINE POUR UN RÉCEPTEUR 10GTEK
+Déport PCIe 5.0, montage à deux cartes indépendantes
+
+Le support proposé est une pièce de conception originale. Les six axes de fixation du PCB proviennent du plan 10Gtek
+W-RD-P637, révision 1.1, feuille 1/3 fournie en image.
+
+Pour le contrôle sur papier
+  Gabarit_recepteur_MCIO_A4.pdf
+  Imprimer à taille réelle. Contrôler les deux étalons, puis superposer
+  la carte effectivement livrée pour vérifier les six centres.
+
+Pour récupérer les axes des six trous dans une CAO
+  Implantation_recepteur_MCIO_mm.dxf
+  Coordonnées par rapport à l'enveloppe du PCB. Le rectangle délimite
+  la carte, ses coins réels sont arrondis. Le fichier de découpe de la
+  platine est celui décrit ci-dessous.
+
+Pour une découpe de la platine proposée
+  Platine_recepteur_decoupe_mm.dxf    profil 2D en millimètres
+  Platine_recepteur_alu_2mm.step      solide 3D équivalent
+  Quantité si les deux récepteurs utilisent cette fixation : 2.
+  Matière prévue : tôle d'aluminium de 2 mm. Ébavurer les arêtes.
+  Dimensions hors tout : 158,3 × 58,8 × 2 mm.
+  Perçages débouchants : 10 × Ø 3,4 mm pour passage M3.
+  Six perçages intérieurs reprennent les axes de la carte. Les quatre
+  perçages périphériques forment un rectangle de 148,3 × 49,8 mm.
+  Ce motif côté châssis est propre à cette platine. L'encoche à gauche
+  dégage la zone occupée par l'arrivée d'alimentation du récepteur.
+
+Avant montage définitif
+  Vérifier la place sur le châssis avec l'équerre de la carte PCIe,
+  les fiches branchées et les câbles dans leur courbure naturelle.
+  Choisir des entretoises M3 en fonction des composants ou soudures
+  les plus hauts sous le récepteur et de la hauteur d'équerre. Vérifier
+  le dégagement électrique sur toute la face inférieure et au droit des
+  têtes de vis. Reprendre le poids de chaque carte PCIe sur le châssis.
+  Sur un autre modèle de récepteur, reprendre les mesures avant découpe.
+
+Contrôles réalisés sur les fichiers : réimport STEP, un seul solide,
+dimensions extérieures, diamètre et centres des dix trous ; profil DXF
+avec huit droites, huit arcs de raccordement et dix cercles. Montage et
+essais PCIe à effectuer sur le matériel réel.

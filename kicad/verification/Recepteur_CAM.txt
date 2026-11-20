@@ -1,0 +1,20 @@
+Recepteur • Contrôle indépendant avec Gerbonara 1.5.0
+Recepteur-B_Cu.gbr : 659 objets graphiques
+Recepteur-B_Mask.gbr : 28 objets graphiques
+Recepteur-B_Paste.gbr : 0 objets graphiques
+Recepteur-B_Silkscreen.gbr : 0 objets graphiques
+Recepteur-Edge_Cuts.gbr : 8 objets graphiques
+Recepteur-F_Cu.gbr : 1242 objets graphiques
+Recepteur-F_Mask.gbr : 419 objets graphiques
+Recepteur-F_Paste.gbr : 386 objets graphiques
+Recepteur-F_Silkscreen.gbr : 905 objets graphiques
+Recepteur-In1_Cu.gbr : 365 objets graphiques
+Recepteur-In2_Cu.gbr : 639 objets graphiques
+Recepteur-In3_Cu.gbr : 365 objets graphiques
+Recepteur-In4_Cu.gbr : 729 objets graphiques
+Recepteur-In5_Cu.gbr : 716 objets graphiques
+Recepteur-In6_Cu.gbr : 365 objets graphiques
+Emprise du tracé de découpe, trait inclus : 138.350 × 38.850 mm.
+Métallisés : 364 opérations, diamètres et quantités {0.25: 163, 0.3: 187, 0.8: 8, 1.8: 6}
+Non métallisés : 14 opérations, diamètres et quantités {1.2: 2, 1.3: 4, 3.0: 2, 3.2: 6}
+Six perçages de support Ø3,20 comparés au plan coté, positions conformes.

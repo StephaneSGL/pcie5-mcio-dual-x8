@@ -1,0 +1,17 @@
+carte,couche,segments,longueurs_segments_mm,largeurs_traces_mm,segments_donnees,longueurs_donnees_mm,largeurs_donnees_mm,zones_de_cuivre
+Hote,F.Cu,500,752.6540423,0.14|0.15|0.16|0.18|0.2|0.22|0.25|0.28|0.3|0.35,224,449.8630314,0.14,
+Hote,In1.Cu,0,0,,0,0,,/GND
+Hote,In2.Cu,288,625.7253987,0.14,288,625.7253987,0.14,
+Hote,In3.Cu,0,0,,0,0,,/CEM_3V3|/GND|/CLK_3V3
+Hote,In4.Cu,23,135.4112335,0.15|0.16|0.18,0,0,,
+Hote,In5.Cu,60,200.1332718,0.15|0.18,0,0,,
+Hote,In6.Cu,0,0,,0,0,,/GND
+Hote,B.Cu,333,816.1331911,0.14|0.15|0.18|0.22|0.35,208,623.5853303,0.14,
+Recepteur,F.Cu,487,541.7802954,0.15|0.22|0.26|0.3|0.32|0.49|0.5|0.6,256,189.675395,0.15,
+Recepteur,In1.Cu,0,0,,0,0,,/GND
+Recepteur,In2.Cu,275,664.5813506,0.15|0.22,246,571.3423679,0.15,
+Recepteur,In3.Cu,0,0,,0,0,,/GND
+Recepteur,In4.Cu,364,836.6344017,0.15,364,836.6344017,0.15,/V12_SLOT
+Recepteur,In5.Cu,352,942.2093879,0.15,352,942.2093879,0.15,
+Recepteur,In6.Cu,0,0,,0,0,,/GND
+Recepteur,B.Cu,294,816.1766,0.15|0.22,268,707.9770959,0.15,/V3V3_SLOT

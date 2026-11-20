@@ -1,0 +1,4 @@
+P1 (J1) : 32 trajets de données et 26 contacts de masse examinés.
+P2 (J2) : 32 trajets de données et 26 contacts de masse examinés.
+Horloge et reset primaires, isolement des rails CEM et auxiliaires du MCIO secondaire examinés.
+Tous les trajets examinés concordent avec la matrice.

@@ -1,0 +1,6 @@
+Bibliothèques de symboles et d’empreintes KiCad
+© Contributeurs des bibliothèques KiCad. Licence CC BY-SA 4.0 avec l’exception KiCad pour les conceptions électroniques. Voir CC-BY-SA-4.0.txt et la page officielle https://www.kicad.org/libraries/license/ pour le texte de l’exception et la notice d’absence de garantie.
+
+L’empreinte hote/Hote.pretty/CEM5_x16.kicad_mod est dérivée de Connector_PCBEdge:BUS_PCIexpress_x16, bibliothèque KiCad 9. Le nom, la description, les dimensions et la position verticale des doigts ont été adaptés au dessin TE Connectivity C-2364427. La même licence s’applique à l’empreinte adaptée. Certaines dénominations des broches CEM sont reprises du symbole Connector:Bus_PCI_Express_x16. Les composants standard incorporés dans les PCB proviennent également des bibliothèques KiCad. Sources des collections https://gitlab.com/kicad/libraries/kicad-footprints et https://gitlab.com/kicad/libraries/kicad-symbols
+
+Les noms de fabricants et références identifient les pièces utilisées dans cette étude indépendante.

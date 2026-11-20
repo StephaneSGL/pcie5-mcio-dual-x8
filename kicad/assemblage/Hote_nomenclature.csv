@@ -1,0 +1,15 @@
+reperes,quantite_par_PCB,valeur,empreinte,fabricant,reference_fabricant,assemblage,approvisionnement
+C1,1,10uF 10V X7R,Capacitor_SMD:C_0805_2012Metric,Murata,GRM21BR71A106KE51L,équipé,référence définie
+"C2, C3, C4, C5, C6, C7, C8",7,100nF 16V X7R,Capacitor_SMD:C_0402_1005Metric,Murata,GRM155R71C104KA88D,équipé,référence définie
+"C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30",11,1pF C0G,Capacitor_SMD:C_0201_0603Metric,Murata,GRM0335C1H1R0BA01D,équipé,référence définie
+FB1,1,BLM18AG601SN1D,Inductor_SMD:L_0603_1608Metric,Murata,BLM18AG601SN1D,équipé,référence définie
+J2,1,G97V22332HR | PORT 1,MCIO:G97V22332HR,Amphenol,G97V22332HR,équipé,référence définie
+J3,1,G97V22332HR | PORT 2,MCIO:G97V22332HR,Amphenol,G97V22332HR,équipé,référence définie
+Q1,1,BSS138P,Package_TO_SOT_SMD:SOT-23,Nexperia,BSS138P,équipé,référence définie
+"R1, R2",2,33R,Resistor_SMD:R_0402_1005Metric,Yageo,RC0402FR-0733RL,équipé,référence définie
+R3,1,2.2R 1%,Resistor_SMD:R_0402_1005Metric,Yageo,RC0402FR-072R2L,équipé,référence définie
+R4,1,100k,Resistor_SMD:R_0402_1005Metric,Yageo,RC0402FR-07100KL,équipé,référence définie
+"R5, R6",2,49.9R 1% DNP,Resistor_SMD:R_0201_0603Metric,Yageo,RC0201FR-0749R9L,DNP,option non montée
+"R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30",11,42.2R 1%,Resistor_SMD:R_0201_0603Metric,Yageo,RC0201FR-0742R2L,équipé,référence définie
+U1,1,LMKDB1102REYR,Package_DFN_QFN:VQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm,Texas Instruments,LMKDB1102REYR,équipé,référence définie
+U2,1,SN74LVC2G17DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,Texas Instruments,SN74LVC2G17DCKR,équipé,référence définie

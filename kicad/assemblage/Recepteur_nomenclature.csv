@@ -1,0 +1,18 @@
+reperes,quantite_par_PCB,valeur,empreinte,fabricant,reference_fabricant,assemblage,approvisionnement
+C1,1,10 µF / 25 V X7R,Capacitor_SMD:C_1210_3225Metric,Murata,GRM32DR71E106KA12K,équipé,référence définie
+"C2, C8",2,22 µF / 10 V X7R,Capacitor_SMD:C_1210_3225Metric,Murata,GRM32ER71A226ME20L,équipé,référence définie
+"C3, C4, C6, C9, C10",5,100 nF / 16 V X7R,Capacitor_SMD:C_0603_1608Metric,Murata,GRM188R71C104KA01D,équipé,référence définie
+C5,1,27 nF / 50 V C0G • 5 %,Capacitor_SMD:C_1206_3216Metric,KEMET,C1206C273J5GACTU,équipé,référence définie
+C7,1,22 µF / 25 V X7R,Capacitor_SMD:C_1210_3225Metric,Murata,GRM32ER71E226KE15L,équipé,référence définie
+J1,1,MCIO P1,MCIO:G97V22332HR,Amphenol,G97V22332HR,équipé,référence définie
+J2,1,MCIO P2,MCIO:G97V22332HR,Amphenol,G97V22332HR,équipé,référence définie
+J3,1,PCIe x16 / TE 5-2364427-4,MCIO:TE_5-2364427-4,TE Connectivity,5-2364427-4,équipé,référence définie
+J4,1,Molex 45732-0001,Receiver:Molex_45732-0001,Molex,45732-0001,équipé,référence définie
+R2,1,4.7 kΩ • 1 %,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-074K7L,équipé,référence définie
+"R3, R6",2,47 kΩ • 1 %,Resistor_SMD:R_0603_1608Metric,YAGEO,RC0603FR-0747KL,équipé,référence définie
+R4,1,"267 kΩ • 0,1 %",Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD07267KL,équipé,référence définie
+R5,1,"10 kΩ • 0,1 %",Resistor_SMD:R_0603_1608Metric,YAGEO,RT0603BRD0710KL,équipé,référence définie
+U1,1,RECOM RPM3.3-6.0,Receiver:RPM3_3-6_0,RECOM,RPM3.3-6.0,équipé,référence définie
+U2,1,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TPS3808G33DBVR,équipé,référence définie
+U3,1,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,SN74LVC1G08DBVR,équipé,référence définie
+U4,1,TPS3808G01DBVR,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TPS3808G01DBVR,équipé,référence définie

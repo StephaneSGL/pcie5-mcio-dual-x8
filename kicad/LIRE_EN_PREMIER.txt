@@ -1,0 +1,9 @@
+RÉVISION A • PROJETS KICAD 9
+
+Ouvrir hote/Hote.kicad_pro et recepteur/Recepteur.kicad_pro avec KiCad 9 et les bibliothèques standard. Conserver le dossier bibliotheques à côté des deux projets. Les deux fichiers .kicad_pcb contiennent les pistes, les vias, les zones de cuivre et leurs remplissages.
+
+La carte hôte répartit les 16 voies du slot supérieur entre les deux sorties MCIO. Le port 1 de chaque récepteur transporte huit voies jusqu’au GPU. Chaque GPU reçoit son alimentation par son slot, depuis l’entrée 12 V du récepteur.
+
+CAM_consultation contient les Gerber et les perçages. assemblage contient les nomenclatures, les placements et les dessins. verification regroupe les rapports ERC/DRC, les netlists de test et les contrôles CAM. interface décrit le brochage et la continuité. Le README à la racine du dépôt donne accès aux plans par couche et au rapport de routage.
+
+La révision A nécessite une revue de l’empilage et des transitions, la caractérisation du canal avec le câble et les deux GPU, ainsi que les essais d’alimentation. Les résultats de continuité et de géométrie sont obtenus sur les fichiers numériques.

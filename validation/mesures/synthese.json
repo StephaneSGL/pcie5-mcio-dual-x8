@@ -1,0 +1,66 @@
+[
+  {
+    "carte": "Hote",
+    "SHA256": "8944f56a316dfbbeb39d35c87307c76b24fbb30dff98304dc2488eb77a964465",
+    "epaisseur_mm": 1.57,
+    "empilage_materiaux_explicite": false,
+    "segments_total": 1204,
+    "vias_total": 275,
+    "nombre_paires_DATA": 32,
+    "nombre_paires_REFCLK": 3,
+    "via_GND": 145,
+    "vias_DATA": 96,
+    "via_DATA_format": [
+      {
+        "percage_mm": 0.25,
+        "pastille_mm": 0.5,
+        "couches": [
+          "F.Cu",
+          "B.Cu"
+        ],
+        "nombre": 96
+      }
+    ],
+    "longueur_min_conducteur_DATA_mm": 22.1798499,
+    "longueur_max_conducteur_DATA_mm": 34.4189555,
+    "ecart_longueur_max_DATA_mm": 0.0148984,
+    "paire_ecart_max": "/HOST_RX12",
+    "distance_axes_mediane_DATA_mm": 0.360001,
+    "distance_axes_P95_DATA_mm": 1.0,
+    "longueur_axes_eloignes_plus_1mm_pct": 0.0,
+    "longueur_sans_piste_opposee_sur_couche_pct": 0.0,
+    "max_distance_via_donnee_vers_via_GND_mm": 3.8702099
+  },
+  {
+    "carte": "Recepteur",
+    "SHA256": "c89d4e2ce6068e2d7ab1503aea67ac0b6716e965dac57beffa8294d85dcb17c4",
+    "epaisseur_mm": 1.6,
+    "empilage_materiaux_explicite": false,
+    "segments_total": 1772,
+    "vias_total": 350,
+    "nombre_paires_DATA": 32,
+    "nombre_paires_REFCLK": 1,
+    "via_GND": 155,
+    "vias_DATA": 128,
+    "via_DATA_format": [
+      {
+        "percage_mm": 0.3,
+        "pastille_mm": 0.55,
+        "couches": [
+          "F.Cu",
+          "B.Cu"
+        ],
+        "nombre": 128
+      }
+    ],
+    "longueur_min_conducteur_DATA_mm": 25.0821693,
+    "longueur_max_conducteur_DATA_mm": 88.6156224,
+    "ecart_longueur_max_DATA_mm": 1.05e-05,
+    "paire_ecart_max": "/HOST_TX3",
+    "distance_axes_mediane_DATA_mm": 0.39,
+    "distance_axes_P95_DATA_mm": 0.7744698,
+    "longueur_axes_eloignes_plus_1mm_pct": 0.0,
+    "longueur_sans_piste_opposee_sur_couche_pct": 0.0,
+    "max_distance_via_donnee_vers_via_GND_mm": 3.6331942
+  }
+]

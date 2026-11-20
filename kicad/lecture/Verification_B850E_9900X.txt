@@ -1,0 +1,47 @@
+ASUS TUF GAMING B850-E WIFI • Ryzen 9 9900X • deux RTX PRO 2000 Blackwell
+Vérification du 20 novembre 2026 — bifurcation native du premier slot PCIe
+
+Conclusion
+Le firmware ASUS 1804 de cette carte prévoit deux liens indépendants de huit voies sur PCIEX16(G5) pour la famille du Ryzen 9 9900X. La sélection x8/x8 figure également dans le firmware 1087. La vérification porte sur les images ASUS publiées. La version installée chez l’utilisateur et le fonctionnement de son ensemble physique restent à relever.
+
+Lecture du BIOS 1804
+L’archive téléchargée correspond au SHA-256 publié par ASUS. Dans le module Setup (GUID 899407D7-99FE-43D8-9A21-79EC328CAC21), le formulaire Onboard Devices Configuration (0x2F37) contient la question 0x2AF. Son menu PCIEX16(G5) Bandwidth Bifurcation Configuration propose Auto Mode, PCIE X8X8 Mode, PCIE RAID Mode et GPU with M.2 storage. Le choix x8/x8 a pour valeur 1. Son aide désigne explicitement le premier slot PCIEX16(G5).
+
+L’UEFI affiche ce menu pour les classes CPU 2 et 16. La même condition donne accès au réglage de vitesse Gen5 sur ce slot. Le 9900X appartient à la famille Granite Ridge. Dans ce module, la routine à l’adresse relative 0x22DC4 utilise la signature CPUID de la feuille 0x80000001. Pour la signature 0x00B40F40 du 9900X, le masque 0x0FFF0F00 donne 0x00B40F00. La branche à 0x22E21 renvoie alors 0x10, soit 16. Ces constats viennent du fichier ASUS d’origine et de ses formulaires, examinés hors ligne. Une autre aide générique présente dans l’image relève d’une branche masquée et n’est pas celle du réglage 0x2AF.
+
+Transmission de la classe au menu
+L’initialisation du 1804 place la valeur 16 dans la structure de démarrage GUID 233BC2B4-D8DE-443F-B6C7-EC6684B3C8E8, à l’offset 0x1E. Dans le module PEI C654E340-2DB5-4896-BBC4-6EA45CFEB434, le classificateur à l’offset fichier 0x3C2A est appelé à 0x1EA9 et son résultat stocké à 0x1EB1. Le module DXE 5F1B0D5B-DB44-4B81-A69D-553C591AF092 reprend le champ à 0x19A3 et le copie à 0x19C0 vers AutoDetectData, offset 1. La question 0x358 du formulaire lit ce champ. Le filtre de la question 0x2AF autorise la valeur 16. Ce parcours établit que le choix x8/x8 est prévu pour ce CPU sur le BIOS 1804.
+
+Contrôle croisé
+Le BIOS 1087 contient la même sélection x8/x8 du premier slot, sous la même condition de classe, à la question 0x290. Le manuel de la carte documente x4/x4/x4/x4 dans le contexte de la carte de stockage Hyper M.2. Il identifie le second grand emplacement comme un slot relié au chipset en PCIe 4.0 x1. Le montage à deux GPU utilise uniquement le slot du processeur.
+
+Sur la machine
+1. Pour identifier le réglage sans modifier la configuration, ouvrir l’UEFI, noter sa version, appuyer sur F7, puis ouvrir Advanced → Onboard Devices Configuration → PCIEX16(G5) Bandwidth Bifurcation Configuration. Le choix attendu est PCIE X8X8 Mode. Quitter sans sauvegarder pour ce simple contrôle.
+2. Pour un essai préalable avec du matériel connu, utiliser un riser de bifurcation passif x8/x8 et deux GPU correctement alimentés. Une fois le montage hors tension terminé, sélectionner PCIE X8X8 Mode. Avec le prototype du projet, effectuer d’abord la qualification de l’alimentation des récepteurs.
+3. Lorsque les deux GPU travaillent et que chacun effectue des transferts, relever les deux adresses PCI et les deux largeurs négociées. Avec les pilotes NVIDIA :
+   nvidia-smi --query-gpu=name,pci.bus_id,pcie.link.gen.current,pcie.link.width.current --format=csv
+   Deux adresses distinctes avec largeur courante 8 attestent du fonctionnement x8/x8 avec ce riser passif. Pour la cible Gen5, il faut aussi lire la génération courante 5 pour les deux GPU. Une liaison peut descendre en génération au repos.
+
+Limites pour l’usine
+Le choix BIOS établit la possibilité de répartir les voies. La validation de l’empilage, du câble MCIO, de l’alimentation des deux récepteurs et de la transmission Gen5 relève du dossier de fabrication et des essais sur le prototype.
+
+Sources et reproduction
+• ASUS, BIOS du modèle exact et sommes de contrôle
+  https://www.asus.com/ca-en/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-e-wifi/helpdesk_bios/?model2Name=TUF-GAMING-B850-E-WIFI
+• Image officielle 1804 du 21 septembre 2026
+  https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/TUF-GAMING-B850-E-WIFI-ASUS-1804.ZIP
+  SHA-256 du ZIP  4d9d0344e7fb993a300aba3b34dde4e0f9a1fe06e9154e1c0684f841c1322d37
+  SHA-256 du module Setup PE32  858671c33c9b7ed2257021715948e31813d55ee34a5ab17f7dfbd76fed3e5473
+• Image officielle 1087 du 30 septembre 2025
+  https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/TUF-GAMING-B850-E-WIFI-ASUS-1087.zip
+  SHA-256 du ZIP  db27640213ceb2492beaabd2cb546586fe20a0c2efeb6d29d073cda6f993ca9a
+• Outils de vérification en lecture seule : UEFIExtract (UEFITool), IFRExtractor-RS 1.6.1 et GNU objdump. Extraire la section PE32 du module Setup du fichier CAP, décoder son formulaire en anglais, puis comparer le filtre de classe et les quatre options de la question. Le module s’inspecte sans démarrer ni installer le firmware.
+  https://github.com/LongSoft/UEFITool
+  https://github.com/LongSoft/IFRExtractor-RS
+• ASUS, manuel du modèle, page 15
+  https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850-E_WIFI/F25818_TUF_GAMING_B850-E_WIFI_EM_WEB.pdf?model=TUF+GAMING+B850-E+WIFI#page=15
+• AMD, Ryzen 9 9900X ; relevé du processeur par CPU-Z
+  https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html
+  https://valid.x86.fr/vpx44h
+• NVIDIA, nvidia-smi
+  https://docs.nvidia.com/deploy/nvidia-smi/

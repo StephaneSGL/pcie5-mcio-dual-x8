@@ -1,0 +1,4 @@
+P1 (J2) : 32 trajets de données et 26 contacts de masse examinés.
+P2 (J3) : 32 trajets de données et 26 contacts de masse examinés.
+Connexion des tampons d'horloge et de reset et boucle de présence hôte examinées.
+Tous les trajets examinés concordent avec la matrice.

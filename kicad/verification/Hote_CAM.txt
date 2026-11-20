@@ -1,0 +1,20 @@
+Hote • Contrôle indépendant avec Gerbonara 1.5.0
+Hote-B_Cu.gbr : 718 objets graphiques
+Hote-B_Mask.gbr : 117 objets graphiques
+Hote-B_Paste.gbr : 20 objets graphiques
+Hote-B_Silkscreen.gbr : 0 objets graphiques
+Hote-Edge_Cuts.gbr : 34 objets graphiques
+Hote-F_Cu.gbr : 1097 objets graphiques
+Hote-F_Mask.gbr : 329 objets graphiques
+Hote-F_Paste.gbr : 235 objets graphiques
+Hote-F_Silkscreen.gbr : 260 objets graphiques
+Hote-In1_Cu.gbr : 284 objets graphiques
+Hote-In2_Cu.gbr : 571 objets graphiques
+Hote-In3_Cu.gbr : 297 objets graphiques
+Hote-In4_Cu.gbr : 306 objets graphiques
+Hote-In5_Cu.gbr : 343 objets graphiques
+Hote-In6_Cu.gbr : 284 objets graphiques
+Emprise du tracé de découpe, trait inclus : 139.550 × 41.375 mm.
+Métallisés : 283 opérations, diamètres et quantités {0.2: 65, 0.25: 207, 0.3: 3, 0.8: 8}
+Non métallisés : 6 opérations, diamètres et quantités {1.3: 4, 3.2: 2}
+Deux perçages d’équerre Ø3,20 mm vérifiés, entraxe 22,00 mm.

@@ -1,0 +1,1 @@
+(fp_lib_table (version 7)(lib (name "Hote")(type "KiCad")(uri "${KIPRJMOD}/Hote.pretty")(options "")(descr "Peigne Gen5"))(lib (name "MCIO")(type "KiCad")(uri "${KIPRJMOD}/../bibliotheques/MCIO.pretty")(options "")(descr "Connecteur vertical Amphenol")))

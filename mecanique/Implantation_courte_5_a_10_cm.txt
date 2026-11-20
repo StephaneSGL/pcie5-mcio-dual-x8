@@ -1,0 +1,42 @@
+IMPLANTATION COURTE • ASUS B850 WIFI
+Situation au 20 novembre 2026
+
+Distance indiquée : 5 à 10 cm. Relever le trajet entre les deux prises
+MCIO de chaque liaison avec les cartes dans leur position définitive.
+Prévoir la place nécessaire aux fiches, au verrouillage et à la courbure
+du câble. Mesurer les deux trajets séparément.
+
+Montage 10Gtek à deux récepteurs indépendants
+  Le kit SA22KIT-0Axx est proposé avec deux câbles de 50 ou 80 cm.
+  10Gtek propose également, séparément, un MCIO 8i mâle-mâle Gen5
+  droit/droit de 20 cm, affiché à 22 USD l'unité. Vérifier l'orientation
+  des fiches et la place autour de chaque GPU. Deux câbles ajoutent
+  44 USD au kit, soit 216,80 USD sur la base affichée de 172,80 USD.
+  Total avant port, taxes, éventuelles options et fixations.
+  Kit :
+  https://www.sfpcables.com/10gtek-dual-mcio-adapter-card-kit-with-2x-mcio-cables-and-1x-aic-card-for-gpu-riser-link
+  Câble :
+  https://www.sfpcables.com/mcio-to-mcio-8x-cable-sff-ta-1016-mini-cool-edge-io-straight-pcie-gen5-85-ohm-0-2m-0-75-m
+
+Si le cheminement impose 10 cm au maximum
+  Supermicro répertorie le CBL-MCIO-1210M5 (10 cm, MCIO x8 droit/droit,
+  85 ohms) pour ses fonds de panier NVMe Gen5. L'usage avec le riser GPU
+  10Gtek reste à faire confirmer, notamment pour le câblage de l'horloge
+  et du reset. La longueur et la forme des connecteurs ne suffisent pas
+  à conclure. Référence fabricant :
+  https://www.supermicro.com/en/products/system/MP/2U/SYS-241H-TNRTTP
+
+Autre implantation pour deux cartes sur un même support
+  C-Payne propose une nappe de 60 mm à 150 EUR hors port et deux prises
+  x16 mécaniques, x8 électriques, à entraxe fixe de 40,64 mm. Vérifier
+  l'épaisseur réelle des cartes et le dégagement de leurs ventilateurs.
+  Le fabricant limite son indication Gen5 au mini-ITX testé avec un GPU
+  S80. Ce modèle demande une prise d'alimentation EPS/CPU 8 broches.
+  https://c-payne.com/products/pcie-gen45-bifurcation-adapter-fpc-cable-x8x8-2w-2u-60mm
+
+Validation de la machine
+  À relever : nom complet de la carte mère, référence du Ryzen et des deux
+  cartes à raccorder. Sous Windows, msinfo32 affiche le produit de la
+  carte de base et le processeur. Vérifier dans le manuel ou le BIOS si
+  les 16 lignes du slot principal peuvent se répartir en x8/x8 dans ce
+  même slot, avec la configuration de SSD M.2 utilisée.

@@ -1,0 +1,11 @@
+FICHE DE CONSULTATION • 2 CÂBLES MCIO 8i DE 100 mm
+Objet : assemblage court compatible avec les deux cartes KiCad du projet. Quantité par système : deux exemplaires identiques.
+
+Les deux extrémités doivent s’enficher dans les embases verticales Amphenol G97V22332HR. Longueur nominale demandée de 100 mm. L’offre doit indiquer les deux repères entre lesquels le fabricant mesure cette longueur, la tolérance, le dégagement et la direction de sortie des deux coques, ainsi que le rayon de courbure statique minimal. Le trajet dans le boîtier est de 50 à 100 mm environ. L’orientation des connecteurs et les boucles nécessaires conditionnent la longueur utile.
+
+Fonction électrique voulue : câblage passif point à point pour un lien PCIe 5.0 x8 en horloge commune. Huit paires dans chaque sens. L’horloge et le reset de la branche principale utilisent également les contacts définis dans interface/liaisons_x8x8.csv. Embase hôte A[i] vers embase récepteur B[i], et embase hôte B[i] vers embase récepteur A[i], indices 1…37. Préciser dans l’offre le point de vue des contacts (embases accouplées). Les retours de masse peuvent être regroupés dans la terminaison blindée du câble. Les contacts réservés ne doivent jamais alimenter les broches de ce montage. Le brochage de référence demandé est celui de la feuille 2 du dessin 10Gtek ZL7328027.
+Cible des paires haut débit : 85 Ω différentiels et 32 GT/s NRZ. Fournir le rapport de caractérisation du câble ou les paramètres S différentiels du modèle et de la longueur proposés, dont la perte d’insertion, la réflexion et le déséquilibre des paires jusqu’à 16 GHz au minimum. Donner le test de continuité de lot, la révision de câble et le brochage des auxiliaires. Préciser si le CLK différentiel est acheminé au travers de conducteurs appairés.
+Référence commerciale étudiée : Supermicro CBL-MCIO-1210M5, vendu comme câble NVMe 10 cm. À confirmer sur la référence et la révision fournies. Repli documenté hors du besoin nominal : Molex 2150711400, 150 ± 10 mm, ou 10Gtek CAB-MCIO/MCIO-8i-P0.2M-11-85, 200 mm. Les informations de continuité n’établissent pas la marge du système complet.
+
+Plan électrique de comparaison 10Gtek
+https://doc.10gtek.com/file/file/20240829/fc6a7193231c647520a6e3b0a62863fc.pdf

@@ -1,0 +1,17 @@
+CONFIGURATION DE STÉPHANE • TUF GAMING B850-E WIFI / RYZEN 9 9900X
+Interprétation de « NVIDIA 2000 Blackwell » : deux cartes de bureau NVIDIA RTX PRO 2000 Blackwell de 16 Go.
+
+Chaque GPU utilise huit lignes PCIe 5.0 et un connecteur pleine longueur. Il occupe deux emplacements et peut consommer 70 W. Les deux cartes ensemble représentent jusqu’à 140 W de charge GPU. Prévoir deux emplacements double largeur et un dégagement de ventilation pour chaque carte. La documentation NVIDIA donne env. 168 × 69 mm par carte, hors tolérances et dégagements de montage.
+
+Sur la TUF GAMING B850-E WIFI avec un processeur Ryzen 9000, l’emplacement CPU PCIEX16(G5) dispose de seize lignes. Le deuxième grand connecteur de la carte mère ne dispose que d’une ligne PCIe 4.0. Les deux cartes distantes dépendent donc du découpage du premier emplacement par l’UEFI.
+Le BIOS officiel 1804 a été vérifié pour cette combinaison. La classe CPU du Ryzen 9 9900X active le choix PCIE X8X8 Mode sur le premier slot PCIEX16(G5). Ce choix existe aussi dans le firmware 1087. Le manuel matériel détaille séparément la bifurcation x4+x4+x4+x4 pour l’adaptateur de stockage Hyper M.2.
+Sur le PC, relever la version de l’UEFI. En mode avancé (F7), ouvrir Advanced → Onboard Devices Configuration → PCIEX16(G5) Bandwidth Bifurcation Configuration. Pour le montage des deux RTX par riser passif, le réglage prévu est PCIE X8X8 Mode. Le contrôle visuel peut s’effectuer sans sauvegarder. Le relevé des versions ASUS, les conditions d’affichage vérifiées et la procédure d’essai figurent dans Verification_B850E_9900X.txt.
+
+Une fois l’alimentation qualifiée et le matériel monté hors tension, noter les deux GPU PCIe et leur port racine (lspci -t, lspci -D). Pour chaque GPU et son port, lire LnkCap/LnkSta dans « lspci -vv -s <adresse> » pendant une charge de transferts CPU↔GPU. Résultat attendu : deux GPU vus simultanément, chacun négocié à 32 GT/s ×8. Contrôler les compteurs AER et les redémarrages. La vitesse peut diminuer en veille.
+
+ASUS — spécifications du modèle exact
+https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-e-wifi/techspec/
+ASUS — manuel français du modèle exact
+https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850-E_WIFI/F25818_TUF_GAMING_B850-E_WIFI_EM_WEB.pdf
+NVIDIA — RTX PRO 2000 Blackwell, tableau des caractéristiques
+https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf
