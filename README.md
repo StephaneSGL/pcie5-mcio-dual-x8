@@ -2,9 +2,9 @@
 
 The goal is to run two **NVIDIA Blackwell GPUs** from one PCIe 5.0 x16 slot on a system with an **AMD Ryzen 9000 series desktop CPU**. The motherboard and firmware must support **x8/x8 bifurcation** on that slot. Each GPU then gets eight lanes over its own MCIO cable.
 
-[![PCIe x16 host board and x8 GPU riser with transmit and receive traces overlaid](docs/images/routage-reva.png)](plans/README.md)
+[![3D assembly showing a populated host board and two populated GPU risers joined by two MCIO cables](docs/images/assembled-system.png)](docs/models/dual-gpu-assembly.glb)
 
-*Both boards are shown at the same scale. The transmit and receive traces are overlaid from the Revision A Gerber files.*
+*The host board sits between two identical GPU risers. Each colored cable connects one host port to P1 on a riser.*
 
 [Components and cables](#components-and-cables) · [All eight copper layers](plans/README.md) · [Routing report (PDF, French)](docs/Rapport_technique_routage_PCIe_2x8_RevA.pdf) · [Fabrication files](fabrication)
 
@@ -18,6 +18,8 @@ The goal is to run two **NVIDIA Blackwell GPUs** from one PCIe 5.0 x16 slot on a
 | Drawings | [Copper layers](plans/hote.svg) · [Schematic PDF](docs/schemas/Hote.pdf) | [Copper layers](plans/recepteur.svg) · [Schematic PDF](docs/schemas/Recepteur.pdf) |
 
 ## Components and cables
+
+[Download the 3D assembly (GLB)](docs/models/dual-gpu-assembly.glb?raw=1) to rotate the boards and inspect either side. Board outlines, mounting holes, edge contacts, and component positions come from the layout. Package heights, plug shapes, and cable bends are illustrative. The model shows the adapter and its two data cables. The wiring diagram below also shows the power connections and GPU slots.
 
 The assembly calls for **86 fitted components** across three boards. The host carries 32 parts on top and eight underneath. Each of the two identical risers carries 23 on top, including the GPU slot, both MCIO sockets, the 12 V inlet, and the 3.3 V regulator. R5 and R6 on the host are left unpopulated. [Component placement drawing](docs/images/populated-boards.svg) · [Host bill of materials](kicad/assemblage/Hote_nomenclature.csv) · [Riser bill of materials](kicad/assemblage/Recepteur_nomenclature.csv) · [Pick-and-place files](kicad/assemblage)
 
@@ -35,6 +37,10 @@ Both layouts are routed. Both projects passed KiCad 9.0.7 electrical and design 
 
 <details>
 <summary><strong>Inspect the traces and vias in KiCad</strong></summary>
+
+[![PCIe x16 host board and x8 GPU riser with transmit and receive traces overlaid](docs/images/routage-reva.png)](plans/README.md)
+
+*Both boards are shown at the same scale. The transmit and receive traces are overlaid from the Revision A Gerber files.*
 
 Open a board in the PCB Editor and select a net in the Net Inspector to follow its route from pad to pad.
 
