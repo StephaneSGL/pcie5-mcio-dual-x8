@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="514" viewBox="0 0 1000 514" role="img" aria-labelledby="title desc">
+  <title id="title">Two MCIO links from one bifurcated PCIe x16 slot to two GPU risers</title>
+  <desc id="desc">Host port P1 (J2), CPU lanes 0–7, connects to riser A port P1 (J1). Host port P2 (J3), lanes 8–15, connects to riser B port P1 (J1). Use two nominal 100 mm MCIO 8i cables. Leave P2 (J2) open on both risers. Each riser draws 12 V from the PC power supply through its own PCIe 6-pin inlet (J4) and serves one NVIDIA Blackwell GPU through slot J3. The diagram shows the connections, not physical cable paths.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f9f7f0"/><stop offset="1" stop-color="#f1efe6"/></linearGradient>
+    <pattern id="grid" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".75" fill="#82978a" opacity=".35"/></pattern>
+  </defs>
+  <rect width="1000" height="514" rx="12" fill="url(#paper)"/>
+  <rect x="231" y="13" width="749" height="488" fill="url(#grid)"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#213c37" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="38" width="204" height="441" rx="12" fill="#193f3c" stroke="none" stroke-width="1"/>
+<text x="44" y="81" font-size="28" fill="#fffdfa" font-weight="700" text-anchor="start">Host board</text>
+<text x="44" y="110" font-size="21" fill="#c4dfd0" font-weight="400" text-anchor="start">PCIe x16 slot</text>
+<text x="44" y="135" font-size="19" fill="#c4dfd0" font-weight="400" text-anchor="start">in x8/x8 mode</text>
+<path d="M 44 248 H 208" fill="none" stroke="#49716a" stroke-width="1"/>
+<text x="44" y="186" font-size="24" fill="#fffdfa" font-weight="700" text-anchor="start">P1 · J2</text>
+<text x="44" y="213" font-size="18" fill="#c4dfd0" font-weight="400" text-anchor="start">CPU lanes 0–7</text>
+<rect x="207" y="173" width="21" height="16" rx="3" fill="#92baa8" stroke="none" stroke-width="1"/>
+<path d="M 234 181 H 456" fill="none" stroke="#174a44" stroke-width="8"/>
+<path d="M 239 179.2 H 453" fill="none" stroke="#74ad97" stroke-width="1.8"/>
+<rect x="219" y="171" width="23" height="20" rx="3" fill="#317064" stroke="none" stroke-width="1"/>
+<rect x="242" y="174" width="8" height="14" rx="1" fill="#659887" stroke="none" stroke-width="1"/>
+<rect x="442" y="174" width="8" height="14" rx="1" fill="#659887" stroke="none" stroke-width="1"/>
+<rect x="450" y="171" width="23" height="20" rx="3" fill="#317064" stroke="none" stroke-width="1"/>
+<text x="346" y="138" font-size="24" fill="#213c37" font-weight="700" text-anchor="middle">MCIO 8i</text>
+<text x="346" y="165" font-size="18" fill="#425f55" font-weight="400" text-anchor="middle">100 mm nominal</text>
+<rect x="472" y="112" width="237" height="137" rx="10" fill="#e2e9dd" stroke="#719384" stroke-width="1.7"/>
+<text x="488" y="146" font-size="27" fill="#213c37" font-weight="700" text-anchor="start">Riser A</text>
+<text x="487" y="188" font-size="22" fill="#213c37" font-weight="700" text-anchor="start">P1 · J1</text>
+<text x="692" y="188" font-size="19" fill="#3c6355" font-weight="700" text-anchor="end">J3</text>
+<path d="M 488 202 H 693" fill="none" stroke="#a5baaa" stroke-width="1"/>
+<text x="488" y="230" font-size="19" fill="#455b51" font-weight="400" text-anchor="start">P2 · J2 open</text>
+<path d="M 660 89 V 107" fill="none" stroke="#9b6432" stroke-width="4"/>
+<rect x="650" y="105" width="20" height="9" rx="2" fill="#9b6432" stroke="none" stroke-width="1"/>
+<text x="660" y="57" font-size="21" fill="#724a26" font-weight="700" text-anchor="middle">PC power supply</text>
+<text x="660" y="80" font-size="18" fill="#724a26" font-weight="400" text-anchor="middle">12 V · PCIe 6-pin · J4</text>
+<path d="M 711 181 H 790" fill="none" stroke="#556d60" stroke-width="4"/>
+<text x="752" y="169" font-size="20" fill="#3c5548" font-weight="700" text-anchor="middle">x8</text>
+<rect x="787" y="136" width="187" height="91" rx="8" fill="#f9f8f1" stroke="#66806c" stroke-width="1.7"/>
+<rect x="787" y="162" width="5" height="37" rx="1" fill="#b68b4f" stroke="none" stroke-width="1"/>
+<text x="805" y="176" font-size="24" fill="#213c37" font-weight="700" text-anchor="start">Blackwell</text>
+<text x="805" y="206" font-size="20" fill="#435b4e" font-weight="400" text-anchor="start">GPU A</text>
+<text x="44" y="417" font-size="24" fill="#fffdfa" font-weight="700" text-anchor="start">P2 · J3</text>
+<text x="44" y="444" font-size="18" fill="#c4dfd0" font-weight="400" text-anchor="start">CPU lanes 8–15</text>
+<rect x="207" y="404" width="21" height="16" rx="3" fill="#92baa8" stroke="none" stroke-width="1"/>
+<path d="M 234 412 H 456" fill="none" stroke="#174a44" stroke-width="8"/>
+<path d="M 239 410.2 H 453" fill="none" stroke="#74ad97" stroke-width="1.8"/>
+<rect x="219" y="402" width="23" height="20" rx="3" fill="#317064" stroke="none" stroke-width="1"/>
+<rect x="242" y="405" width="8" height="14" rx="1" fill="#659887" stroke="none" stroke-width="1"/>
+<rect x="442" y="405" width="8" height="14" rx="1" fill="#659887" stroke="none" stroke-width="1"/>
+<rect x="450" y="402" width="23" height="20" rx="3" fill="#317064" stroke="none" stroke-width="1"/>
+<text x="346" y="369" font-size="24" fill="#213c37" font-weight="700" text-anchor="middle">MCIO 8i</text>
+<text x="346" y="396" font-size="18" fill="#425f55" font-weight="400" text-anchor="middle">100 mm nominal</text>
+<rect x="472" y="343" width="237" height="137" rx="10" fill="#e2e9dd" stroke="#719384" stroke-width="1.7"/>
+<text x="488" y="377" font-size="27" fill="#213c37" font-weight="700" text-anchor="start">Riser B</text>
+<text x="487" y="419" font-size="22" fill="#213c37" font-weight="700" text-anchor="start">P1 · J1</text>
+<text x="692" y="419" font-size="19" fill="#3c6355" font-weight="700" text-anchor="end">J3</text>
+<path d="M 488 433 H 693" fill="none" stroke="#a5baaa" stroke-width="1"/>
+<text x="488" y="461" font-size="19" fill="#455b51" font-weight="400" text-anchor="start">P2 · J2 open</text>
+<path d="M 660 320 V 338" fill="none" stroke="#9b6432" stroke-width="4"/>
+<rect x="650" y="336" width="20" height="9" rx="2" fill="#9b6432" stroke="none" stroke-width="1"/>
+<text x="660" y="288" font-size="21" fill="#724a26" font-weight="700" text-anchor="middle">PC power supply</text>
+<text x="660" y="311" font-size="18" fill="#724a26" font-weight="400" text-anchor="middle">12 V · PCIe 6-pin · J4</text>
+<path d="M 711 412 H 790" fill="none" stroke="#556d60" stroke-width="4"/>
+<text x="752" y="400" font-size="20" fill="#3c5548" font-weight="700" text-anchor="middle">x8</text>
+<rect x="787" y="367" width="187" height="91" rx="8" fill="#f9f8f1" stroke="#66806c" stroke-width="1.7"/>
+<rect x="787" y="393" width="5" height="37" rx="1" fill="#b68b4f" stroke="none" stroke-width="1"/>
+<text x="805" y="407" font-size="24" fill="#213c37" font-weight="700" text-anchor="start">Blackwell</text>
+<text x="805" y="437" font-size="20" fill="#435b4e" font-weight="400" text-anchor="start">GPU B</text>
+</g></svg>

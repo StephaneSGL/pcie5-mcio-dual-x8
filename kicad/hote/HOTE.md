@@ -1,6 +1,6 @@
 # Carte hôte PCIe x16 vers deux ports MCIO 8i
 
-Ouvrir `Hote.kicad_pro` avec KiCad 9. La carte hôte se place dans le connecteur x16 de la carte mère. J2 transporte les voies racine 0–7 et J3 les voies racine 8–15. Chaque câble va vers le premier port d’un récepteur distinct. Configuration visée : ASUS TUF GAMING B850-E WIFI, AMD Ryzen 9 9900X et deux NVIDIA RTX PRO 2000 Blackwell. L’ensemble requiert deux ports racine x8 sur le même slot physique. Vérifier l’option de bifurcation du BIOS et la détection simultanée des deux GPU sur cette configuration.
+Ouvrir `Hote.kicad_pro` avec KiCad 9. La carte hôte se place dans le connecteur x16 de la carte mère. J2 transporte les voies racine 0–7 et J3 les voies racine 8–15. Chaque câble va vers le premier port d’un récepteur distinct. Le montage vise deux GPU NVIDIA Blackwell sur une plateforme de bureau AMD Ryzen série 9000. L’ensemble requiert deux ports racine x8 sur le même slot physique. Vérifier l’option de bifurcation du BIOS et la détection simultanée des deux GPU sur cette configuration.
 
 ## Circuit
 

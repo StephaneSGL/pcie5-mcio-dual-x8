@@ -1,12 +1,12 @@
 # Two GPUs on one PCIe x16 slot
 
-This adapter is designed to connect two **NVIDIA RTX PRO 2000 Blackwell** cards to the top PCIe 5.0 slot on an ASUS TUF GAMING B850-E WIFI. With the Ryzen 9 9900X and the slot set to **x8/x8 bifurcation**, each GPU gets eight lanes over its own MCIO cable.
+The goal is to run two **NVIDIA Blackwell GPUs** from one PCIe 5.0 x16 slot on a system with an **AMD Ryzen 9000 series desktop CPU**. The motherboard and firmware must support **x8/x8 bifurcation** on that slot. Each GPU then gets eight lanes over its own MCIO cable.
 
 [![PCIe x16 host board and x8 GPU riser with transmit and receive traces overlaid](docs/images/routage-reva.png)](plans/README.md)
 
 *Both boards are shown at the same scale. The transmit and receive traces are overlaid from the Revision A Gerber files.*
 
-[All eight copper layers](plans/README.md) · [Routing report (PDF, French)](docs/Rapport_technique_routage_PCIe_2x8_RevA.pdf) · [Fabrication files](fabrication)
+[Components and cables](#components-and-cables) · [All eight copper layers](plans/README.md) · [Routing report (PDF, French)](docs/Rapport_technique_routage_PCIe_2x8_RevA.pdf) · [Fabrication files](fabrication)
 
 ## The boards
 
@@ -17,13 +17,21 @@ This adapter is designed to connect two **NVIDIA RTX PRO 2000 Blackwell** cards 
 | KiCad 9 sources | [Project](kicad/hote/Hote.kicad_pro) · [PCB layout](kicad/hote/Hote.kicad_pcb) · [Schematic](kicad/hote/Hote.kicad_sch) | [Project](kicad/recepteur/Recepteur.kicad_pro) · [PCB layout](kicad/recepteur/Recepteur.kicad_pcb) · [Schematic](kicad/recepteur/Recepteur.kicad_sch) |
 | Drawings | [Copper layers](plans/hote.svg) · [Schematic PDF](docs/schemas/Hote.pdf) | [Copper layers](plans/recepteur.svg) · [Schematic PDF](docs/schemas/Recepteur.pdf) |
 
-Run one 100 mm cable from each host port to **P1 on its own riser**. Leave P2 open on both risers. Each riser takes 12 V through a 6-pin PCIe power connector and supplies its GPU through the slot. [Cable pinout](kicad/interface/INTERFACE.md) · [Riser power supply](kicad/recepteur/Etat_recepteur.txt)
+## Components and cables
+
+The assembly calls for **86 fitted components** across three boards. The host carries 32 parts on top and eight underneath. Each of the two identical risers carries 23 on top, including the GPU slot, both MCIO sockets, the 12 V inlet, and the 3.3 V regulator. R5 and R6 on the host are left unpopulated. [Component placement drawing](docs/images/populated-boards.svg) · [Host bill of materials](kicad/assemblage/Hote_nomenclature.csv) · [Riser bill of materials](kicad/assemblage/Recepteur_nomenclature.csv) · [Pick-and-place files](kicad/assemblage)
+
+[![Two MCIO cables connect the host to P1 on separate risers. Each riser has its own 12 V power input.](docs/images/dual-gpu-cabling.svg)](docs/images/dual-gpu-cabling.svg)
+
+Connect host **P1** to **P1 on riser A**, and host **P2** to **P1 on riser B**. Leave P2 open on both risers. Each riser takes 12 V through its own 6-pin PCIe power input, J4. If the GPU requires auxiliary power, its power connector needs a separate connection to the PSU.
+
+The two MCIO 8i cables are specified at **100 mm nominal**. The cable supplier still needs to confirm the contact mapping, including the reference clock and reset, and signal performance for the selected cable. [Cable specification](kicad/lecture/Cable_100_mm_consultation.txt) · [Contact-to-contact wiring table](kicad/interface/liaisons_x8x8.csv) · [Riser power supply](kicad/recepteur/Etat_recepteur.txt)
 
 ## Revision A status
 
 Both layouts are routed. Both projects passed KiCad 9.0.7 electrical and design rule checks, including schematic-to-PCB parity. The netlists match the cable pinout. Regenerating the 15 Gerber files and two drill files for each board reproduced the published files apart from their timestamps. [Verification reports](kicad/verification)
 
-The published ASUS 1804 firmware offers `PCIE X8X8 Mode` for the 9900X. **Running both GPUs simultaneously at PCIe 5.0 x8 still needs a hardware test.** Before fabrication, the board manufacturer needs to confirm the layer stackup for the 85 Ω differential impedance target. Signal loss and return paths also need review at the vias and connectors. On the prototype, the first step is to test the power rails under load, then test both links at 32 GT/s per lane. [BIOS findings](kicad/lecture/Verification_B850E_9900X.txt) · [Pre-fabrication review](fabrication/Revision_A.txt)
+**Running both GPUs simultaneously at PCIe 5.0 x8 still needs a hardware test.** Before fabrication, the board manufacturer needs to confirm the layer stackup for the 85 Ω differential impedance target. Signal loss and return paths also need review at the vias and connectors. On the prototype, the first step is to test the power rails under load, then test both links at 32 GT/s per lane. [Platform setup and link checks](kicad/lecture/platform.md) · [Pre-fabrication review](fabrication/Revision_A.txt)
 
 <details>
 <summary><strong>Inspect the traces and vias in KiCad</strong></summary>
